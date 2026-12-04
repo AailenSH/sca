@@ -1,70 +1,114 @@
-// 1. IMPORTAMOS los productos desde el archivo externo
+// 1. IMPORTAMOS los productos
 import { productos } from './productos.js';
 
-// 2. Abrir / Cerrar Menú Lateral con el mismo botón
-const btnMenu = document.querySelector("#menu-btn");
+// 2. MENÚ LATERAL Y MODAL DE CONTACTO
 const sideMenu = document.querySelector("#side-menu");
-
-function toggleMenu() {
-    sideMenu.classList.toggle("open");
-}
-
-btnMenu.addEventListener("click", toggleMenu);
-
-// 3. Modal de Contacto
-const btnContacto = document.querySelector("#contact-btn");
 const modalContacto = document.querySelector("#contact-modal");
-const btnCerrarContacto = document.querySelector("#close-contact");
 
-function toggleContacto() {
-    modalContacto.classList.toggle("visible");
-}
+document.querySelector("#menu-btn")?.addEventListener("click", () => sideMenu.classList.toggle("open"));
+document.querySelector("#contact-btn")?.addEventListener("click", () => modalContacto.classList.toggle("visible"));
+document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
 
-btnContacto.addEventListener("click", toggleContacto);
-btnCerrarContacto.addEventListener("click", toggleContacto);
-
-// 4. Control del Modo Oscuro con Persistencia sin destellos
+// 3. MODO OSCURO
 const btnThemeToggle = document.querySelector("#theme-toggle");
 
 function aplicarTema(esOscuro) {
-    if (esOscuro) {
-        document.body.classList.add("oscuro");
-        document.documentElement.classList.add("oscuro-inicial");
-        if (btnThemeToggle) btnThemeToggle.textContent = "☀️";
-        localStorage.setItem("theme", "oscuro");
+    document.body.classList.toggle("oscuro", esOscuro);
+    document.documentElement.classList.toggle("oscuro-inicial", esOscuro);
+    if (btnThemeToggle) btnThemeToggle.textContent = esOscuro ? "☀️" : "🌙";
+    esOscuro ? localStorage.setItem("theme", "oscuro") : localStorage.removeItem("theme");
+}
+
+aplicarTema(localStorage.getItem("theme") === "oscuro");
+
+btnThemeToggle?.addEventListener("click", () => {
+    document.body.classList.add("animar-transicion");
+    aplicarTema(!document.body.classList.contains("oscuro"));
+});
+
+// 4. FAVORITOS (localStorage)
+let favoritos = JSON.parse(localStorage.getItem("sca_favoritos")) || [];
+
+function toggleFavorito(id) {
+    if (favoritos.includes(id)) {
+        favoritos = favoritos.filter(favId => favId !== id);
     } else {
-        document.body.classList.remove("oscuro");
-        document.documentElement.classList.remove("oscuro-inicial");
-        if (btnThemeToggle) btnThemeToggle.textContent = "🌙";
-        localStorage.removeItem("theme");
+        favoritos.push(id);
+    }
+    localStorage.setItem("sca_favoritos", JSON.stringify(favoritos));
+    return favoritos.includes(id);
+}
+
+// 5. CARRITO DE COMPRAS (localStorage)
+let carrito = JSON.parse(localStorage.getItem("sca_carrito")) || [];
+const modalCarrito = document.querySelector("#cart-modal");
+const contadorCarrito = document.querySelector("#cart-count");
+const listaCarrito = document.querySelector("#cart-items");
+const totalCarrito = document.querySelector("#cart-total");
+
+function actualizarCarrito() {
+    localStorage.setItem("sca_carrito", JSON.stringify(carrito));
+    if (contadorCarrito) {
+        contadorCarrito.textContent = carrito.reduce((suma, item) => suma + item.cantidad, 0);
     }
 }
 
-// Verificamos memoria al cargar
-if (localStorage.getItem("theme") === "oscuro") {
-    aplicarTema(true);
-} else {
-    aplicarTema(false);
+function agregarAlCarrito(id) {
+    const prod = productos.find(p => p.id === id);
+    if (!prod) return;
+
+    const itemExistente = carrito.find(item => item.id === id);
+    if (itemExistente) {
+        itemExistente.cantidad++;
+    } else {
+        carrito.push({ id: prod.id, nombre: prod.nombre, precio: prod.precio, cantidad: 1 });
+    }
+    actualizarCarrito();
 }
 
-if (btnThemeToggle) {
-    btnThemeToggle.addEventListener("click", () => {
-        document.body.classList.add("animar-transicion");
-        const ahoraEsOscuro = !document.body.classList.contains("oscuro");
-        aplicarTema(ahoraEsOscuro);
-    });
+function mostrarCarrito() {
+    if (!listaCarrito || !totalCarrito) return;
+
+    if (carrito.length === 0) {
+        listaCarrito.innerHTML = `<p>Tu carrito está vacío.</p>`;
+        totalCarrito.textContent = "Total: $0";
+        return;
+    }
+
+    const total = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+    listaCarrito.innerHTML = carrito
+        .map(item => `<p><strong>${item.nombre}</strong> — $${item.precio} x ${item.cantidad}</p>`)
+        .join("");
+    totalCarrito.textContent = `Total: $${total}`;
 }
 
-// 5. Inyección de Productos con Botón Comprar e Información Desplegable
+document.querySelector("#cart-btn")?.addEventListener("click", () => {
+    mostrarCarrito();
+    modalCarrito.classList.add("visible");
+});
+document.querySelector("#close-cart")?.addEventListener("click", () => modalCarrito.classList.remove("visible"));
+document.querySelector("#clear-cart-btn")?.addEventListener("click", () => {
+    carrito = [];
+    actualizarCarrito();
+    mostrarCarrito();
+});
+
+actualizarCarrito();
+
+// 6. PRODUCTOS E INTERACCIONES DE TARJETAS
 const contenedorProductos = document.querySelector("#contenedor-productos");
 
 function mostrarProductos(lista) {
-    contenedorProductos.innerHTML = "";
-    lista.forEach(prod => {
-        const tarjetaHTML = `
+    contenedorProductos.innerHTML = lista.map(prod => {
+        const esFav = favoritos.includes(prod.id);
+        return `
             <article class="card">
                 <div class="card-img">
                     <img src="${prod.imagen}" alt="${prod.nombre}">
+                    <div class="card-top-actions">
+                        <button class="btn-fav ${esFav ? "activo" : ""}" data-id="${prod.id}" title="Favoritos">${esFav ? "♥" : "♡"}</button>
+                        <button class="btn-add-cart" data-id="${prod.id}" title="Agregar al carrito">+🛒</button>
+                    </div>
                 </div>
                 <div class="card-content">
                     <h3>${prod.nombre}</h3>
@@ -80,8 +124,7 @@ function mostrarProductos(lista) {
                 </div>
             </article>
         `;
-        contenedorProductos.innerHTML += tarjetaHTML;
-    });
+    }).join("");
 }
 
 if (contenedorProductos) {
@@ -89,20 +132,27 @@ if (contenedorProductos) {
 
     contenedorProductos.addEventListener("click", (e) => {
         if (e.target.classList.contains("btn-comprar")) {
-            const btn = e.target;
-            btn.classList.toggle("comprado");
-            if (btn.classList.contains("comprado")) {
-                btn.textContent = "¡Comprado!";
-            } else {
-                btn.textContent = "Comprar";
-            }
-            }
+            e.target.classList.toggle("comprado");
+            e.target.textContent = e.target.classList.contains("comprado") ? "¡Comprado!" : "Comprar";
+        }
 
         const btnInfo = e.target.closest(".btn-info");
         if (btnInfo) {
-            const card = btnInfo.closest(".card");
-            const infoDiv = card.querySelector(".info");
-            infoDiv.classList.toggle("visible");
+            btnInfo.closest(".card").querySelector(".info").classList.toggle("visible");
+        }
+
+        const btnFav = e.target.closest(".btn-fav");
+        if (btnFav) {
+            const activo = toggleFavorito(Number(btnFav.dataset.id));
+            btnFav.classList.toggle("activo", activo);
+            btnFav.textContent = activo ? "♥" : "♡";
+        }
+
+        const btnCart = e.target.closest(".btn-add-cart");
+        if (btnCart) {
+            agregarAlCarrito(Number(btnCart.dataset.id));
+            btnCart.classList.add("agregado");
+            setTimeout(() => btnCart.classList.remove("agregado"), 400);
         }
     });
 }

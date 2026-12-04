@@ -23,7 +23,6 @@
             <a href="#" class="logo-link">
                 <img src="./logosca.png" alt="SC & A Logo" class="logo-img">
             </a>
-
             <div class="brand-text">
                 <span class="brand-title">La ropa a tu estilo</span>
                 <span class="brand-subtitle">Diseño independiente y confección artesanal</span>
@@ -35,6 +34,7 @@
             <a href="https://instagram.com/tu_cuenta" target="_blank" class="header-ig-btn" title="Instagram">
                 <img src="./instalogosca.jpeg" alt="Instagram" class="social-logo-img">
             </a>
+            <button id="cart-btn" class="btn-contact" title="Ver carrito">🛒 <span id="cart-count">0</span></button>
             <button id="contact-btn" class="btn-contact">CONTÁCTANOS</button>
         </div>
     </header>
@@ -66,6 +66,19 @@
         </div>
     </div>
 
+    <!-- Modal / Panel del Carrito -->
+    <div id="cart-modal" class="modal-contact">
+        <div class="modal-content cart-modal-content">
+            <button id="close-cart" class="close-btn">&times;</button>
+            <h3>Tu Carrito</h3>
+            <div id="cart-items" class="cart-items-list"></div>
+            <p id="cart-total" class="cart-total">Total: $0</p>
+            <div class="cart-actions">
+                <button id="clear-cart-btn" class="contact-btn cart-clear-btn">Vaciar carrito</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Contenido Principal -->
     <main class="main-content">
         <section class="hero-sca"></section>
@@ -83,7 +96,7 @@
         <div class="footer-content">
             <div class="footer-info">
                 <h3>SC & A</h3>
-                <p>Outfits a tu altura - Diseño independiente y confección artesanal.</p>
+                <p>La ropa a tu estilo - Diseño independiente y confección artesanal.</p>
             </div>
             <div class="footer-links">
                 <a href="./sobresca.html">Sobre SC & A</a>
