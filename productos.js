@@ -2,7 +2,8 @@
 export const productos = [
     {
         id: 1,
-        categoria: ["vestido", "mujeres"],
+        categoria: "mujeres",
+        etiquetas: ["vestido", "mujeres"],
         nombre: "Vestido Satinado",
         precio: 35000,
         descripcion: "Confección artesanal a medida.",
@@ -11,7 +12,8 @@ export const productos = [
     },
     {
         id: 2,
-        categoria: ["blusa", "mujeres"],
+        categoria: "mujeres",
+        etiquetas: ["blusa", "mujeres"],
         nombre: "Blusa de verano",
         precio: 22000,
         descripcion: "Tela independiente exclusiva.",
@@ -20,7 +22,8 @@ export const productos = [
     },
     {
         id: 3,
-        categoria: ["bolso", "accesorios", "unisex"],
+        categoria: "accesorios",
+        etiquetas: ["bolso", "unisex"],
         nombre: "Bolso porta botella",
         precio: 28000,
         descripcion: "Corte moderno y estilo único.",
@@ -29,7 +32,8 @@ export const productos = [
     },
     {
         id: 4,
-        categoria: ["bolso", "accesorios", "unisex"],
+        categoria: "accesorios",
+        etiquetas: ["bolso", "unisex"],
         nombre: "Bolso porta botella con refrigerante",
         precio: 30000,
         descripcion: "Práctico y moderno para llevar tu bebida favorita.",
@@ -38,7 +42,8 @@ export const productos = [
     },
     {
         id: 5,
-        categoria: ["accesorios", "unisex", "mate"],
+        categoria: "accesorios",
+        etiquetas: ["unisex", "mate"],
         nombre: "Kit clasico: Yerbero y porta mate",
         precio: 20000,
         descripcion: "Set completo para disfrutar del mate.",
@@ -47,7 +52,8 @@ export const productos = [
     },
     {
         id: 6,
-        categoria: ["accesorios", "unisex", "mate"],
+        categoria: "accesorios",
+        etiquetas: ["unisex", "mate"],
         nombre: "Kit completo: Yerbero, porta mate y azucarero",
         precio: 27000,
         descripcion: "Todo lo que necesitas para tu mate.",
@@ -57,7 +63,8 @@ export const productos = [
     },
     {
         id: 7,
-        categoria: ["accesorios", "hombres", "corbatas"],
+        categoria: "accesorios",
+        etiquetas: ["hombres", "corbatas"],
         nombre: "Corbata",
         precio: 20000,
         descripcion: "Estilo clásico con toque moderno.",
@@ -66,7 +73,8 @@ export const productos = [
     },
     {
         id: 8,
-        categoria: ["accesorios", "mujeres"],
+        categoria: "accesorios",
+        etiquetas: ["mujeres"],
         nombre: "Neceser mini",
         precio: 15000,
         descripcion: "Práctico y cute, ideal para tener a la mano el makeup en el bolso.",
@@ -75,7 +83,8 @@ export const productos = [
     },
     {
         id: 9,
-        categoria: ["accesorios", "mujeres"],
+        categoria: "accesorios",
+        etiquetas: ["mujeres"],
         nombre: "set de scrunchies",
         precio: 25000,
         descripcion: "Coloridos y comodos.",

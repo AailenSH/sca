@@ -8,7 +8,10 @@ const modalContacto = document.querySelector("#contact-modal");
 document.querySelector("#menu-btn")?.addEventListener("click", () => sideMenu.classList.toggle("open"));
 document.querySelector("#contact-btn")?.addEventListener("click", () => modalContacto.classList.toggle("visible"));
 document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
-
+//document.querySelector("[data-categoria]")
+sideMenu.addEventListener("click", (evento) => {
+    const button = evento.target.closest("[data-categoria]")
+})
 // 3. MODO OSCURO
 const btnThemeToggle = document.querySelector("#theme-toggle");
 
@@ -156,3 +159,5 @@ if (contenedorProductos) {
         }
     });
 }
+const arrayFiltrado = productos.filter(producto => producto.categoria === "accesorios");
+console.log(arrayFiltrado);
