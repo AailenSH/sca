@@ -9,27 +9,34 @@ document.querySelector("#menu-btn")?.addEventListener("click", () => sideMenu.cl
 document.querySelector("#contact-btn")?.addEventListener("click", () => modalContacto.classList.toggle("visible"));
 document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
 //document.querySelector("[data-categoria]")
+let lista = []
 sideMenu.addEventListener("click", (evento) => {
     const button = evento.target.closest("[data-categoria]")
+    if (!button) return
+    const categoria = button.dataset.categoria
+    lista = categoria === "todos" ? productos : productos.filter((producto) => producto.categoria === categoria)
+    console.log(lista)
 })
+
 // 3. MODO OSCURO
 const btnThemeToggle = document.querySelector("#theme-toggle");
-
+//intermedio
 function aplicarTema(esOscuro) {
     document.body.classList.toggle("oscuro", esOscuro);
     document.documentElement.classList.toggle("oscuro-inicial", esOscuro);
     if (btnThemeToggle) btnThemeToggle.textContent = esOscuro ? "☀️" : "🌙";
     esOscuro ? localStorage.setItem("theme", "oscuro") : localStorage.removeItem("theme");
 }
-
+//repasar
 aplicarTema(localStorage.getItem("theme") === "oscuro");
-
+//intermedio
 btnThemeToggle?.addEventListener("click", () => {
     document.body.classList.add("animar-transicion");
     aplicarTema(!document.body.classList.contains("oscuro"));
 });
 
 // 4. FAVORITOS (localStorage)
+//intermedio
 let favoritos = JSON.parse(localStorage.getItem("sca_favoritos")) || [];
 
 function toggleFavorito(id) {
@@ -131,7 +138,7 @@ function mostrarProductos(lista) {
 }
 
 if (contenedorProductos) {
-    mostrarProductos(productos);
+    mostrarProductos(lista);
 
     contenedorProductos.addEventListener("click", (e) => {
         if (e.target.classList.contains("btn-comprar")) {
@@ -159,5 +166,3 @@ if (contenedorProductos) {
         }
     });
 }
-const arrayFiltrado = productos.filter(producto => producto.categoria === "accesorios");
-console.log(arrayFiltrado);
