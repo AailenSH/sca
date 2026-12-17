@@ -161,7 +161,7 @@ if (contenedorProductos) {
         const btnCart = e.target.closest(".btn-add-cart");
         if (btnCart) {
             agregarAlCarrito(Number(btnCart.dataset.id));
-            btnCart.classList.add("agregado");
+            btnCart.classList.add("agregado");-
             setTimeout(() => btnCart.classList.remove("agregado"), 400);
         }
     });

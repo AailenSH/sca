@@ -91,5 +91,35 @@ export const productos = [
         masInfo: "Material de calidad. Ideal para compartir momentos de relax.",
         imagen: "./fondo-satinado.jpeg"
     }
+    {
+        id: 10,
+        categoria: "hombres",
+        etiquetas: ["mujeres"],
+        nombre: "traba corbatas",
+        precio: 5000,
+        descripcion: "Coloridos y originales.",
+        masInfo: "amigables con las telas, no la dañan",
+        imagen: "./fondo-satinado.jpeg"
+    }
+    {
+        id: 11,
+        categoria: "hombres",
+        etiquetas: ["mujeres"],
+        nombre: "pantalon cargo de trabajo",
+        precio: 25000,
+        descripcion: "resistentes, practicos y comodos.",
+        masInfo: "Material de calidad. Ideal para trabajar comodo y tranquilo",
+        imagen: "./fondo-satinado.jpeg"
+    }
+    {
+        id: 12,
+        categoria: "hombres",
+        etiquetas: ["mujeres"],
+        nombre: "Set: traba corbata, pañuelo y corbata",
+        precio: 22000,
+        descripcion: "colores a elección.",
+        masInfo: "Materiales de calidad, ideal para eventos",
+        imagen: "./fondo-satinado.jpeg"
+    }
     // Aquí puedes seguir agregando más productos de SCA hacia abajo...
 ];
