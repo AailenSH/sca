@@ -1,4 +1,3 @@
-// 1. IMPORTAMOS los productos
 import { productos } from './productos.js';
 
 // 2. MENÚ LATERAL Y MODAL DE CONTACTO
@@ -9,14 +8,16 @@ document.querySelector("#menu-btn")?.addEventListener("click", () => sideMenu.cl
 document.querySelector("#contact-btn")?.addEventListener("click", () => modalContacto.classList.toggle("visible"));
 document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
 //document.querySelector("[data-categoria]")
-let lista = []
-sideMenu.addEventListener("click", (evento) => {
-    const button = evento.target.closest("[data-categoria]")
-    if (!button) return
-    const categoria = button.dataset.categoria
-    lista = categoria === "todos" ? productos : productos.filter((producto) => producto.categoria === categoria)
-    console.log(lista)
-})
+
+sideMenu?.addEventListener("click", (evento) => {
+    const button = evento.target.closest("[data-categoria]");
+    if (!button) return;
+    const categoria = button.dataset.categoria;
+    const lista = categoria === "todos" ? productos : productos.filter((producto) => producto.categoria === categoria);
+    mostrarProductos(lista);
+
+    sideMenu.classList.remove("open");
+});
 
 // 3. MODO OSCURO
 const btnThemeToggle = document.querySelector("#theme-toggle");
@@ -94,9 +95,9 @@ function mostrarCarrito() {
 
 document.querySelector("#cart-btn")?.addEventListener("click", () => {
     mostrarCarrito();
-    modalCarrito.classList.add("visible");
+    modalCarrito?.classList.add("visible");
 });
-document.querySelector("#close-cart")?.addEventListener("click", () => modalCarrito.classList.remove("visible"));
+document.querySelector("#close-cart")?.addEventListener("click", () => modalCarrito?.classList.remove("visible"));
 document.querySelector("#clear-cart-btn")?.addEventListener("click", () => {
     carrito = [];
     actualizarCarrito();
@@ -135,10 +136,15 @@ function mostrarProductos(lista) {
             </article>
         `;
     }).join("");
+
+    const contador = document.querySelector("#contador");
+    if (contador) {
+        contador.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "producto" : "productos"}`;
+    }
 }
 
 if (contenedorProductos) {
-    mostrarProductos(lista);
+    mostrarProductos(productos);
 
     contenedorProductos.addEventListener("click", (e) => {
         if (e.target.classList.contains("btn-comprar")) {
@@ -161,7 +167,7 @@ if (contenedorProductos) {
         const btnCart = e.target.closest(".btn-add-cart");
         if (btnCart) {
             agregarAlCarrito(Number(btnCart.dataset.id));
-            btnCart.classList.add("agregado");-
+            btnCart.classList.add("agregado");
             setTimeout(() => btnCart.classList.remove("agregado"), 400);
         }
     });

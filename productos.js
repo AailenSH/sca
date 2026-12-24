@@ -93,7 +93,7 @@ export const productos = [
     },
     {
         id: 10,
-        categoria: "hombres",
+        categoria: "",
         etiquetas: ["mujeres"],
         nombre: "traba corbatas",
         precio: 5000,
@@ -103,7 +103,7 @@ export const productos = [
     },
     {
         id: 11,
-        categoria: "hombres",
+        categoria: "",
         etiquetas: ["mujeres"],
         nombre: "pantalon cargo de trabajo",
         precio: 25000,
