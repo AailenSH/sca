@@ -190,11 +190,15 @@ function activarJarvis() {
     jarvisOverlay.classList.add("visible");
     jarvisOverlay.setAttribute("aria-hidden", "false");
     jarvisVideo.currentTime = 0;
-    jarvisVideo.play().catch(() => {});
+    jarvisVideo.play().catch(() => { });
     if (jarvisAudio) {
         jarvisAudio.currentTime = 0;
-        jarvisAudio.play().catch(() => {});
+        jarvisAudio.play().catch(() => { });
     }
+    jarvisOverlay.setAttribute(
+        "aria-label",
+        "Proof That Tony Stark (and His Argentine Universe Variant, LJM) Have a Heart"
+    );
 }
 
 function desactivarJarvis() {
