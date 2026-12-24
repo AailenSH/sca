@@ -307,6 +307,53 @@ body.oscuro {
     cursor: pointer;
 }
 
+/*Buscador de productos*/
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.search-input {
+    width: 0;
+    opacity: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    background-color: #eae8e1;
+    color: #0b1466;
+    transition: width 0.25s ease, opacity 0.2s ease, padding 0.25s ease;
+    pointer-events: none;
+}
+
+.search-box.open .search-input {
+    width: 11rem;
+    opacity: 1;
+    padding: 0.45rem 0.65rem;
+    pointer-events: auto;
+}
+
+.btn-search {
+    background-color: #8b4f2a;
+    color: #ffffff;
+    border: none;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.oscuro .search-input {
+    background-color: #050a38;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 /* ==========================================
 4. MENÚ LATERAL
    ========================================== */
@@ -357,6 +404,44 @@ body.oscuro {
     &:hover {
         background-color: #5c3016;
     }
+}
+/* ==Easter egg== */
+/* Ventanita Jarvis */
+.jarvis-egg {
+    position: fixed;
+    top: calc(var(--header-h, 5.5rem) + 4rem);
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: min(540px, 92vw);
+    z-index: 1500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.jarvis-egg.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.jarvis-box {
+    position: relative;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: #060b42;
+    border: 2px solid #8b4f2a;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transform: translateX(36px);
+    transition: transform 0.3s ease;
+}
+
+.jarvis-egg.visible .jarvis-box {
+    transform: translateX(0);
+}
+
+.jarvis-box video {
+    width: 100%;
+    display: block;
 }
 
 /* ==========================================
@@ -898,6 +983,17 @@ body.oscuro {
         .btn-contact {
             padding: 0.32rem 0.65rem;
             font-size: 0.68rem;
+        }
+
+        .search-box.open .search-input {
+            width: 7.5rem;
+            padding: 0.3rem 0.45rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-search {
+            padding: 0.32rem 0.5rem;
+            font-size: 0.75rem;
         }
     }
 

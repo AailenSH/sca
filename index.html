@@ -30,6 +30,11 @@
         </div>
 
         <div class="header-right">
+            <div class="search-box" id="search-box">
+                <input type="search" id="search-input" class="search-input" placeholder="Buscar producto..."
+                    aria-label="Buscar producto">
+                <button id="search-btn" class="btn-search" type="button" title="Buscar" aria-label="Buscar">🔍</button>
+            </div>
             <button id="theme-toggle" class="btn btn-mood" title="Cambiar modo">🌙</button>
             <a href="https://instagram.com/tu_cuenta" target="_blank" class="header-ig-btn" title="Instagram">
                 <img src="./instalogosca.jpeg" alt="Instagram" class="social-logo-img">
@@ -86,10 +91,11 @@
 
         <section class="container">
             <h2 class="titulo-seccion">Nuestros Productos</h2>
+
             <p id="contador"> </p>
             <div id="contenedor-productos" class="productos-grid">
                 <!-- Se inyectan con JS -->
-        </div>
+            </div>
         </section>
     </main>
 
@@ -110,7 +116,13 @@
             <p>&copy; 2026 SC & A - Todos los derechos reservados.</p>
         </div>
     </footer>
-
+    <div id="jarvis-egg" class="jarvis-egg" aria-hidden="true">
+        <div class="jarvis-box">
+            <button id="close-jarvis" class="close-btn" type="button">&times;</button>
+            <video id="jarvis-video" src="./gifstarksca.mp4" muted loop playsinline></video>
+            <audio id="jarvis-audio" src="./starksca.mpeg"></audio>
+        </div>
+    </div>
     <script type="module" src="./main.js"></script>
 </body>
 

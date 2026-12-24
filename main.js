@@ -1,4 +1,4 @@
-// 2. MENÚ LATERAL Y MODAL DE CONTACTO
+// 1. MENÚ LATERAL Y MODAL DE CONTACTO
 const sideMenu = document.querySelector("#side-menu");
 const modalContacto = document.querySelector("#contact-modal");
 
@@ -7,14 +7,15 @@ document.querySelector("#contact-btn")?.addEventListener("click", () => modalCon
 document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
 //document.querySelector("[data-categoria]")
 
-let productos = []
+let productos = [];
 async function cargarProductos() {
-    const respuesta = await fetch("/productos.json")
-    productos = await respuesta.json()
-    mostrarProductos(productos)
+    const respuesta = await fetch("/productos.json");
+    productos = await respuesta.json();
+    if (contenedorProductos) {
+        mostrarProductos(productos);
+    }
 }
-cargarProductos()
-
+cargarProductos();
 
 sideMenu?.addEventListener("click", (evento) => {
     const button = evento.target.closest("[data-categoria]");
@@ -26,7 +27,7 @@ sideMenu?.addEventListener("click", (evento) => {
     sideMenu.classList.remove("open");
 });
 
-// 3. MODO OSCURO
+// 2. MODO OSCURO
 const btnThemeToggle = document.querySelector("#theme-toggle");
 //intermedio
 function aplicarTema(esOscuro) {
@@ -43,7 +44,7 @@ btnThemeToggle?.addEventListener("click", () => {
     aplicarTema(!document.body.classList.contains("oscuro"));
 });
 
-// 4. FAVORITOS (localStorage)
+// 3. FAVORITOS (localStorage)
 //intermedio
 let favoritos = JSON.parse(localStorage.getItem("sca_favoritos")) || [];
 
@@ -57,7 +58,7 @@ function toggleFavorito(id) {
     return favoritos.includes(id);
 }
 
-// 5. CARRITO DE COMPRAS (localStorage)
+// 4. CARRITO DE COMPRAS (localStorage)
 let carrito = JSON.parse(localStorage.getItem("sca_carrito")) || [];
 const modalCarrito = document.querySelector("#cart-modal");
 const contadorCarrito = document.querySelector("#cart-count");
@@ -113,7 +114,7 @@ document.querySelector("#clear-cart-btn")?.addEventListener("click", () => {
 
 actualizarCarrito();
 
-// 6. PRODUCTOS E INTERACCIONES DE TARJETAS
+// 5. PRODUCTOS E INTERACCIONES DE TARJETAS
 const contenedorProductos = document.querySelector("#contenedor-productos");
 
 function mostrarProductos(lista) {
@@ -151,8 +152,6 @@ function mostrarProductos(lista) {
 }
 
 if (contenedorProductos) {
-    mostrarProductos(productos);
-
     contenedorProductos.addEventListener("click", (e) => {
         if (e.target.classList.contains("btn-comprar")) {
             e.target.classList.toggle("comprado");
@@ -179,3 +178,91 @@ if (contenedorProductos) {
         }
     });
 }
+
+// 6. BUSCADOR (LUPA) Y EASTER EGG JARVIS
+const jarvisOverlay = document.querySelector("#jarvis-egg");
+const jarvisVideo = document.querySelector("#jarvis-video");
+const jarvisAudio = document.querySelector("#jarvis-audio");
+const closeJarvisBtn = document.querySelector("#close-jarvis");
+
+function activarJarvis() {
+    if (!jarvisOverlay || !jarvisVideo) return;
+    jarvisOverlay.classList.add("visible");
+    jarvisOverlay.setAttribute("aria-hidden", "false");
+    jarvisVideo.currentTime = 0;
+    jarvisVideo.play().catch(() => {});
+    if (jarvisAudio) {
+        jarvisAudio.currentTime = 0;
+        jarvisAudio.play().catch(() => {});
+    }
+}
+
+function desactivarJarvis() {
+    if (!jarvisOverlay || !jarvisVideo) return;
+    jarvisVideo.pause();
+    jarvisVideo.currentTime = 0;
+    if (jarvisAudio) {
+        jarvisAudio.pause();
+        jarvisAudio.currentTime = 0;
+    }
+    jarvisOverlay.classList.remove("visible");
+    jarvisOverlay.setAttribute("aria-hidden", "true");
+}
+
+jarvisAudio?.addEventListener("ended", desactivarJarvis);
+closeJarvisBtn?.addEventListener("click", desactivarJarvis);
+
+const searchBox = document.querySelector("#search-box");
+const searchBtn = document.querySelector("#search-btn");
+const searchInput = document.querySelector("#search-input");
+
+function ejecutarBusqueda() {
+    if (!searchInput) return;
+    const termino = searchInput.value.trim().toLowerCase();
+
+    if (termino === "jarvis") {
+        searchInput.value = "";
+        searchBox?.classList.remove("open");
+        if (contenedorProductos) {
+            mostrarProductos(productos);
+        }
+        activarJarvis();
+        return;
+    }
+
+    if (!termino) {
+        if (contenedorProductos) {
+            mostrarProductos(productos);
+        }
+        return;
+    }
+
+    const filtrados = productos.filter((prod) =>
+        prod.nombre.toLowerCase().includes(termino) ||
+        (prod.categoria && prod.categoria.toLowerCase().includes(termino)) ||
+        (prod.descripcion && prod.descripcion.toLowerCase().includes(termino))
+    );
+
+    if (contenedorProductos) {
+        mostrarProductos(filtrados);
+    }
+}
+
+searchBtn?.addEventListener("click", () => {
+    const estaAbierto = searchBox?.classList.toggle("open");
+    if (estaAbierto) {
+        searchInput?.focus();
+    } else if (searchInput?.value.trim()) {
+        ejecutarBusqueda();
+    }
+});
+
+searchInput?.addEventListener("input", ejecutarBusqueda);
+
+searchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        ejecutarBusqueda();
+        document.querySelector("#contenedor-productos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+});
