@@ -49,6 +49,16 @@ body.oscuro {
         background-image: url('./fondosatinight.jpg');
     }
 
+    .container {
+        h2 {
+            color: #ebebfb;
+        }
+
+        #contador {
+            color: #ead8d2;
+        }
+    }
+
     .card {
         background-color: #6b3424;
         color: #f7f3f0;
@@ -377,6 +387,15 @@ body.oscuro {
     color: #000033;
     width: 100%;
     text-align: center;
+}
+
+#contador {
+    width: 100%;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a3f3a;
+    margin-top: -1rem;
 }
 
 .productos-grid {
