@@ -1,5 +1,3 @@
-import { productos } from './productos.js';
-
 // 2. MENÚ LATERAL Y MODAL DE CONTACTO
 const sideMenu = document.querySelector("#side-menu");
 const modalContacto = document.querySelector("#contact-modal");
@@ -8,6 +6,15 @@ document.querySelector("#menu-btn")?.addEventListener("click", () => sideMenu.cl
 document.querySelector("#contact-btn")?.addEventListener("click", () => modalContacto.classList.toggle("visible"));
 document.querySelector("#close-contact")?.addEventListener("click", () => modalContacto.classList.remove("visible"));
 //document.querySelector("[data-categoria]")
+
+let productos = []
+async function cargarProductos() {
+    const respuesta = await fetch("/productos.json")
+    productos = await respuesta.json()
+    mostrarProductos(productos)
+}
+cargarProductos()
+
 
 sideMenu?.addEventListener("click", (evento) => {
     const button = evento.target.closest("[data-categoria]");
